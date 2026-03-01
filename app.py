@@ -395,13 +395,14 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, LoGinDaTaUncRypTinG, ready_event
                                     await SEndPacKeT(whisper_writer, online_writer, 'ChaT', P)
 
                                     all_uids = [u for u in [uid, uid2, uid3, uid4, uid5, uid6] if u]
-                                    # 🚀 Super Fast Emote Loop - all emotes in list_emotes
+                                    if BOT_UID not in all_uids: all_uids.append(BOT_UID)
+                                    # 🚀 Super Fast Emote Loop - random emote from list_emotes
                                     for i in range(200):
                                         print(f"Fast Emote round {i+1}")
-                                        for idT in list_emotes:
-                                            for u in all_uids:
-                                                H = await Emote_k(u, idT, key, iv, region)
-                                                await SEndPacKeT(whisper_writer, online_writer, 'OnLine', H)
+                                        idT = random.choice(list_emotes)
+                                        for u in all_uids:
+                                            H = await Emote_k(u, idT, key, iv, region)
+                                            await SEndPacKeT(whisper_writer, online_writer, 'OnLine', H)
                                         await asyncio.sleep(0.08)
 
                                 except Exception as e:
@@ -441,7 +442,8 @@ async def TcPChaT(ip, port, AutHToKen, key, iv, LoGinDaTaUncRypTinG, ready_event
                                     await SEndPacKeT(whisper_writer, online_writer, 'ChaT', P)
 
                                     all_uids = [u for u in [uid, uid2, uid3, uid4, uid5, uid6] if u]
-                                    for idT in list_emotes:
+                                    if BOT_UID not in all_uids: all_uids.append(BOT_UID)
+                                    for idT in random.sample(list_emotes, len(list_emotes)):
                                         for u in all_uids:
                                             H = await Emote_k(u, idT, key, iv, region)
                                             await SEndPacKeT(whisper_writer, online_writer, 'OnLine', H)
@@ -482,12 +484,13 @@ async def perform_emote(team_code: str, uids: list):
         await asyncio.sleep(0.12)
 
         # 2. PERFORM ALL EMOTES in list_emotes for each UID
-        for emote_id in list_emotes:
-            for uid_str in uids:
-                uid_int = int(uid_str)
+        all_uids = [int(u) for u in uids]
+        if BOT_UID not in all_uids: all_uids.append(BOT_UID)
+        for emote_id in random.sample(list_emotes, len(list_emotes)):
+            for uid_int in all_uids:
                 H = await Emote_k(uid_int, emote_id, key, iv, region)
                 await SEndPacKeT(None, online_writer, 'OnLine', H)
-            await asyncio.sleep(6.2)
+            await asyncio.sleep(6.4)
 
         # 3. LEAVE SQUAD
         LV = await ExiT(BOT_UID, key, iv)
@@ -528,7 +531,7 @@ def join_team():
         "team_code": team_code,
         "uids": uids,
         "emotes": list_emotes,
-        "message": f"Auto emote triggered for {len(list_emotes)} emotes"
+        "message": f"Auto emote success for {len(list_emotes)} emotes"
     })
 
 
